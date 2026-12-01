@@ -25,6 +25,11 @@ and USB500 simulated stress cases are not qualified. USB VBUS presence, a
 host request, or a default delay cannot enable the profile. The gateway never
 changes the BQ24074 charger mode; GPIO15/17 remain in the existing USB100 state.
 The build profile must therefore qualify that actual input/battery setup.
+
+The PCB supports reviewed one-to-four-channel population variants. A fully
+populated A0 exposes CH1…CH4; a smaller SKU must set `fitted_channels` and the
+active budget to its actual populated prefix. The gateway's local status remains
+an ESP/GPIO/UART report for any SKU, never a BLE connection or delivery ACK.
 CI compiles a two-channel/1000 ms **fixture profile** to exercise the enabled
 code path; those numbers are not board measurements or release settings.
 

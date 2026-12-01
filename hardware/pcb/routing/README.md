@@ -8,17 +8,18 @@ service.
 
 ## Physical changes
 
-- Move all 142 non-ground L2 segments onto F.Cu, L3 or B.Cu. Refill the existing
-  GND zones, restoring the sampled L2 reference beneath both USB module launches.
-- Replace long narrow power runs with 0.40 mm main-supply or 0.25 mm radio-supply
-  copper. Local pin escapes remain where needed; the engineering audit includes
-  copper connectivity through via barrels when checking their total length.
-- Move solder-area drill overlaps into clear fanout positions and reroute the
-  attached copper. Remove redundant barrels and redundant power stubs only after
-  native connectivity checks. The board now has 225 through vias, versus 218 in
-  the merge baseline; USB data still has no vias.
-- Open the crowded supply corridors with the seven placement adjustments below.
-  The channel-2 UART buffer uses the free area above and to the left of its old
+- All 142 former non-ground L2 segments are now on F.Cu, L3 or B.Cu. The existing
+  GND zones were refilled, restoring the sampled L2 reference beneath both USB
+  module launches; the corrected board has 0 non-ground L2 segments.
+- Long narrow power runs were replaced with 0.40 mm main-supply or 0.25 mm
+  radio-supply copper. Local pin escapes remain where needed; the engineering
+  audit includes copper connectivity through via barrels when checking their total length.
+- Solder-area drill overlaps were moved into clear fanout positions and the
+  attached copper was rerouted. Redundant barrels and power stubs were removed
+  only after native connectivity checks. The board now has 225 through vias,
+  versus 218 in the merge baseline; USB data still has no vias.
+- The seven placement adjustments open the crowded supply corridors. The
+  channel-2 UART buffer uses the free area above and to the left of its old
   position. The final channel-4 correction jointly moves the VDCI barrel and a
   ground-return barrel, leaving a 0.25 mm supply trunk and a short pin escape.
 - Preserve the USB data, RF-feed and crystal-track geometry. Board outline,
@@ -55,6 +56,7 @@ current engineering audit reports:
 | Long narrow power components | 46 | 0 |
 | USB paths with sampled L2 reference gaps | 2 | 0 |
 | Drill/solder-area overlap candidates | 132 | 0 |
+| Formal external release blockers | 8 | 2 |
 
 These results do not supply a fabricator's stack-up approval or an impedance
 coupon measurement. Those release-evidence requirements remain open, and the

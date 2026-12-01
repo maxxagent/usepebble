@@ -4,7 +4,22 @@ Pebble is the compact **HID relay**, not an SBC replacement. The board design us
 
 The board is 56 × 47 mm, with 5 mm corner radii, two 2.7 mm NPTH locating holes and four FR-4 copper layers. Open [`Pebble.kicad_pro`](Pebble.kicad_pro) in KiCad 9.0.2 or a later 9.0 patch (9.0.2 and 9.0.6 have been exercised). This is open CAD, not a tested device or radio-certified design. Do not order from previews. See the [electrical review](ELECTRICAL.md), [layout and stack-up notes](PCB-LAYOUT.md), and [export gate](#verification-and-exports) first.
 
-![Pebble native KiCad 3D board view](exports/PCB-3D.png)
+![Pebble native KiCad 3D board view](../../docs/assets/pebble-a0-pcb-top.png)
+
+![Pebble A0 PCB underside showing the five-contact dock and service pads](../../docs/assets/pebble-a0-pcb-bottom.png)
+
+## Post-merge design snapshot
+
+| Check | Current result |
+| --- | --- |
+| Board / assembly | 56 × 47 mm, R5, four-layer FR-4; reviewed population variants fit 1, 2, 3 or 4 radio branches |
+| Ground reference | L2 has **0 non-ground track segments** (**0 audited ground-plane split segments**); sampled USB launches and trunks have **0 reference gaps** |
+| Power routing | **0 power necks remain** beyond the checked threshold; 0.40 mm main-rail and 0.25 mm switched-radio targets |
+| USB data | 0 data vias; 0.4967 / 0.4865 mm D+/D− skew by connector orientation; controlled impedance still unverified |
+| Components | 116 standard fitted positions carry exact manufacturer order codes plus LCSC/JLC part numbers; eight redundant crystal-load capacitors are DNP |
+| Release gate | Native ERC/DRC, wiring and engineering cleanup pass. Only `fabricator_stackup_approved` and `impedance_coupon_verified` remain open |
+
+These images are review views, not fabrication release data. See [verification and exports](#verification-and-exports) before ordering.
 
 - [Power, interface and firmware fault simulations](../sim/): executable models, numerical results and waveforms; not bench qualification.
 - [Open firmware and anti-brick recovery](../../docs/firmware-flashing-anti-brick.md): ESP OTA/ROM rescue, the A0 one-way CH582F update boundary and Rev B service proposals.

@@ -16,6 +16,18 @@ flowchart TD
     Radios -->|BLE HID design| Targets
 ```
 
+## Current design snapshot
+
+| Layer | Current reality |
+| --- | --- |
+| Mechanical | Pebble A0 is a 70.02 × 60.21 × 23.00 mm continuous double-curved loft with a matching magnetic cradle; CAD is a printable prototype, not a production qualification. |
+| PCB | 56 × 47 mm, four layers; the full board carries four independently switched CH582F branches, with reviewed 1/2/3/4-channel population variants. |
+| Host registry | 256 remembered device records by default. This is a host capacity, not 256 BLE bonds and not a radio-channel count. |
+| Gateway | ESP32-S3 USB Serial/JTAG protocol reports local UART drain, TX parking and GPIO latch state only; its TX-only CH wiring has no BLE return/ACK path. |
+| Capture | Companion WebRTC and Wayland portal senders deliver screen frames through the existing receiver path; screen data never traverses the PCB. |
+
+This table is the contract boundary for the diagrams below: host roaming and mock connections are implemented, while physical BLE reconnect, delivery acknowledgement and enclosure/RF qualification still require hardware evidence.
+
 ## Host API and display path
 
 The following identities are distinct and must remain distinct across restarts and handoffs:

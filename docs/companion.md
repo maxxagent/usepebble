@@ -2,6 +2,8 @@
 
 The companion is a single Python 3.11+ process with no mandatory third-party packages, inbound socket, browser engine or resident video decoder. At its default settings it sends one authenticated HTTP request every five seconds while idle. It starts the locally configured capture program only when the bridge requests casting. The optional WebRTC sender imports its video libraries in that child process, so idle clients do not pay that cost.
 
+The companion is a capture-plane client, not a radio transport. Its stable device ID indexes the host's 256-record registry and casting preferences; it does not consume one of the A0's one-to-four physical radio branches and it cannot prove BLE delivery. The optional WebRTC and Wayland portal senders publish frames to the receiver, while HID routing remains a separate host-to-gateway path.
+
 ## Local setup
 
 1. Install the client on the device whose screen is being shared. For the optional WebRTC sender, install the `webrtc` extra in the same environment:

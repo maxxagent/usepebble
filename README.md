@@ -1,6 +1,21 @@
 # Pebble
 
-Pebble is an open-source wireless input-relay prototype with a **remembered device library and one to four concurrent radio channels**. The host runs the viewer, screen receivers and HTTP/WebSocket/MCP bridge; the compact A0 board is designed to forward HID input through an ESP32-S3 and independently powered CH582F Bluetooth endpoints. Video travels directly from a target's screen sender to the host receiver. The local demo uses virtual targets and requires no board, receiver, or API key.
+Pebble is an open-source wireless input relay with a **256-record host device library and one-to-four channel hardware SKUs**. The host owns the viewer, screen receivers, roaming policy and HTTP/WebSocket/MCP bridge; the compact A0 board forwards HID input through an ESP32-S3 to independently powered CH582F Bluetooth endpoints. Video travels directly from a target's sender to the host receiver. The local demo uses virtual targets and requires no board, receiver or API key.
+
+![Pebble A0 lofted enclosure, magnetic dock and exploded assembly](docs/assets/pebble-a0-loft-render.png)
+
+> **Current design snapshot:** A0 enclosure CAD is a continuous double-curved loft, not a flat-sided prototype. The closed shell is 70.02 × 60.21 × 23.00 mm with a domed crown, rounded flanks and a flat magnetic docking seat.
+
+## Design at a glance
+
+| Area | Current design | Evidence / status |
+| --- | --- | --- |
+| Enclosure | Lofted double-curved Pebble A0 shell; 70.02 × 60.21 × 23.00 mm | 13 checked-in STEP/STL model artifacts; printable prototype, not production-qualified |
+| Dock | Curved matching cradle with two magnetic seats, five pogo contacts and recessed M2.5 × 12 mm fasteners | Mechanical CAD and fit contracts pass; powered dock and contact life remain unqualified |
+| PCB | 56 × 47 mm, R5, four copper layers, one-to-four populated radio branches | KiCad ERC/DRC, wiring and layout audits pass |
+| Routing | L2 has 0 non-ground track segments (0 audited ground-plane split segments); 0 sampled USB reference gaps; 0 power necks remaining; USB data is via-free | Skew is 0.4967 / 0.4865 mm for the two connector orientations; impedance still needs fab evidence |
+| Supply / BOM | 0.40 mm main power and 0.25 mm switched-radio targets; 116 exact fitted positions with LCSC/JLC mappings; eight external crystal-load capacitors DNP | Component selection is complete; assembly and electrical qualification remain open |
+| Release gate | Exactly two external signoffs: `fabricator_stackup_approved` and `impedance_coupon_verified` | Manufacturing export remains blocked until both are recorded |
 
 ## Run the local demo
 
@@ -65,11 +80,15 @@ The host receives PNG frames from simulated displays or an external receiver. HI
 | [`hardware/enclosure/`](hardware/enclosure/README.md) | Double-curved A0 shell and magnetic dock in CadQuery (STEP/STL), plus an OpenSCAD service fit tray and PCB fit checks |
 | [`firmware/pebble-s3/`](firmware/pebble-s3/) | Forwarding core, ESP-IDF GPIO/UART adapter, USB gateway, factory recovery and native/host builds |
 | [`firmware/ch58x-hid/`](firmware/ch58x-hid/) | Portable HID/loader cores plus a real CH582F UART/BLE application, durable slot 0 and locked WCH cross-build |
-| [`docs/`](docs/) | [HID UART protocol](docs/hid-protocol.md) and [flashing/recovery guide](docs/firmware-flashing-anti-brick.md) |
+| [`docs/`](docs/) | [Architecture](docs/architecture.md), [companion capture](docs/companion.md), [USB gateway](docs/usb-gateway.md), HID UART protocol and flashing/recovery guide |
 
 The A0 board is 56 × 47 mm with four layers, a single-cell power path, provision for an OLED, and bottom pogo contacts. The [layout and electrical notes](hardware/pcb/) explain the routing constraints, one-to-four-radio assembly variants and pre-fabrication checks. **Do not order or power a board based on the demo, simulations, or CAD previews.** The reports do not qualify assembly, battery charging, RF, USB, BLE pairing, physical recovery, or enclosure fit.
 
-![Pebble A0 KiCad bare-board preview, not an assembled device](hardware/pcb/exports/PCB-3D.png)
+![Pebble A0 KiCad bare-board preview, not an assembled device](docs/assets/pebble-a0-pcb-top.png)
+
+The underside exposes the five-contact dock land pattern and service pads:
+
+![Pebble A0 PCB underside with dock contacts and service pads](docs/assets/pebble-a0-pcb-bottom.png)
 
 ## Verify
 
